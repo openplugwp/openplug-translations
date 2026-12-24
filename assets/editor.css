@@ -1,0 +1,340 @@
+/* The editor of a translation: what helps to write. The columns, the fields and the page next to them are in admin.css. */
+
+/* Who else is here, what waits, notes */
+.openplug .openplug-here,
+.openplug-task-note,
+.openplug-not-online {
+	margin: 0 0 16px;
+	padding: 8px 16px;
+	border-radius: var(--op-round);
+	background: var(--op-off-tint);
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--op-ink);
+}
+
+.openplug .openplug-here:empty,
+.openplug-not-online[hidden] {
+	display: none;
+}
+
+.openplug-not-online {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+	background: var(--op-warn-tint);
+}
+
+.openplug .openplug-task-note p {
+	margin: 2px 0 0;
+}
+
+.openplug-teach {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+/* Finding one's way */
+.openplug-find-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 0 0 16px;
+}
+
+.openplug-find-bar .openplug-find {
+	flex: 0 1 240px;
+	min-height: 32px;
+}
+
+.openplug-keys {
+	position: relative;
+	margin-inline-start: auto;
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug-keys summary {
+	padding: 8px 4px;
+	cursor: pointer;
+}
+
+.openplug-keys dl {
+	position: absolute;
+	z-index: 9;
+	inset-inline-end: 0;
+	width: max-content;
+	max-width: min(420px, 80vw);
+	margin: 4px 0 0;
+	padding: 12px 16px;
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	background: var(--op-paper);
+	box-shadow: 0 6px 20px rgb(0 0 0 / 12%);
+	color: var(--op-ink);
+}
+
+.openplug-keys dl > div {
+	display: grid;
+	grid-template-columns: 110px minmax(0, 1fr);
+	gap: 12px;
+	padding: 4px 0;
+}
+
+.openplug-keys dd {
+	margin: 0;
+}
+
+.openplug-keys kbd {
+	margin: 0;
+	padding: 2px 8px;
+	border-radius: 4px;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.openplug-group[hidden],
+.openplug-none-found[hidden] {
+	display: none;
+}
+
+/* A sentence. At rest only the two texts and what is wrong; the tools are on the one in use. */
+.openplug-work .openplug-pair.is-auto {
+	border-inline-start: 3px dashed #dba617;
+}
+
+.openplug .openplug-to p {
+	margin: 8px 0 0;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.openplug .openplug-to p:empty {
+	display: none;
+}
+
+.openplug .openplug-forgotten {
+	color: var(--op-warn);
+}
+
+.openplug .openplug-note {
+	color: var(--op-soft);
+	white-space: pre-line;
+}
+
+.js .openplug-pair:not(.is-here) :is(.openplug-aids, .openplug-tools, .openplug-drawer) {
+	display: none;
+}
+
+.openplug-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin-top: 8px;
+}
+
+.openplug-tools .openplug-tool {
+	min-height: 24px;
+	margin: 0;
+	font-size: 13px;
+	text-decoration: none;
+	opacity: 1;
+}
+
+.openplug-tools .openplug-tool:hover {
+	text-decoration: underline;
+}
+
+.openplug-tools .openplug-approve {
+	font-weight: 600;
+}
+
+.openplug-pair:not(.is-auto) .openplug-tools .openplug-approve {
+	display: none;
+}
+
+.openplug .openplug-long {
+	color: var(--op-soft);
+}
+
+.openplug .openplug-long.is-wrong {
+	font-weight: 600;
+	color: var(--op-warn);
+}
+
+.openplug .openplug-terms {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 8px;
+	color: var(--op-soft);
+}
+
+.openplug-term {
+	padding: 1px 8px;
+	border: 1px solid var(--op-line);
+	border-radius: 999px;
+	background: var(--op-paper);
+	color: var(--op-ink);
+}
+
+.openplug-pair .openplug-term small {
+	display: inline;
+	margin: 0;
+}
+
+.openplug .openplug-was-here {
+	color: var(--op-soft);
+}
+
+.openplug .openplug-replaced {
+	color: var(--op-good);
+}
+
+.openplug-replaced .button-link {
+	font-size: inherit;
+}
+
+.openplug-drawer {
+	margin-top: 8px;
+	padding: 8px 16px;
+	border: 1px solid var(--op-line);
+	border-radius: 4px;
+	background: var(--op-paper);
+	font-size: 13px;
+}
+
+.openplug-drawer ul {
+	margin: 4px 0 0;
+}
+
+.openplug-drawer li {
+	display: flex;
+	align-items: start;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	padding: 8px 0;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-drawer li:first-child {
+	border-top: 0;
+}
+
+.openplug-drawer li > div {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.openplug-drawer li span {
+	display: block;
+}
+
+.openplug-drawer li small {
+	margin: 2px 0 0;
+}
+
+.openplug-drawer li .button {
+	flex: none;
+}
+
+.openplug-soft {
+	color: var(--op-soft);
+}
+
+.openplug-to .openplug-note-field {
+	min-height: 56px;
+	margin-top: 8px;
+	font-size: 13px;
+}
+
+.openplug-clash {
+	margin-top: 8px;
+	padding: 12px 16px;
+	border: 1px solid #dba617;
+	border-radius: 4px;
+	background: var(--op-warn-tint);
+}
+
+.openplug .openplug-clash p:first-child {
+	margin-top: 0;
+}
+
+.openplug .openplug-clash .openplug-theirs {
+	margin: 8px 0 8px;
+	font-size: 14px;
+}
+
+/* Below the sentences */
+.openplug-hand-over form {
+	display: grid;
+	justify-items: start;
+	gap: 8px;
+	padding: 16px 16px;
+}
+
+.openplug-hand-over textarea {
+	width: 100%;
+}
+
+.openplug-piece {
+	display: grid;
+	gap: 4px;
+	margin: 0 0 16px;
+}
+
+.openplug-piece label {
+	font-weight: 600;
+}
+
+.openplug-piece img {
+	width: auto;
+	max-width: 120px;
+	max-height: 80px;
+	border-radius: 4px;
+}
+
+.openplug-piece small {
+	color: var(--op-soft);
+	overflow-wrap: anywhere;
+	text-align: start;
+}
+
+.openplug-piece-field {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.openplug-piece-field input {
+	flex: 1 1 240px;
+}
+
+@media (max-width: 782px) {
+	.openplug-find-bar .openplug-find {
+		flex: 1 1 100%;
+		min-height: 40px;
+	}
+
+	.openplug-keys {
+		display: none; /* No keyboard here. */
+	}
+
+	.openplug-tools {
+		gap: 4px 16px;
+	}
+
+	.openplug-tools .openplug-tool {
+		min-height: 36px;
+	}
+
+	.openplug-drawer li {
+		flex-direction: column;
+		gap: 8px;
+	}
+}
