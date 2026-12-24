@@ -1,0 +1,238 @@
+/* Colors and font are those of the theme. */
+.openplug-languages-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 1em;
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+
+.openplug-languages-list li {
+	margin: 0;
+	list-style: none;
+}
+
+.openplug-languages-list a,
+.openplug-languages-off {
+	display: inline-block;
+	padding-block: 0.25em;
+	color: inherit;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.openplug-languages-list a:hover,
+.openplug-languages-list a:focus-visible,
+.openplug-languages-list [aria-current] {
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
+.openplug-languages-list [aria-current] {
+	font-weight: 600;
+}
+
+.openplug-languages-list.is-short {
+	gap: 0.25em 0.75em;
+}
+
+/* Nothing of the page, nor near it, is in this language */
+.openplug-languages-off {
+	opacity: 0.65;
+	cursor: default;
+}
+
+.openplug-languages-flag {
+	display: inline-block;
+	flex: none;
+	width: 1.35em !important;
+	height: 0.9em !important;
+	margin: 0;
+	margin-inline-end: 0.45em;
+	border-radius: 2px;
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 12%);
+	object-fit: cover;
+	vertical-align: -0.05em;
+}
+
+.openplug-languages-hidden {
+	position: absolute;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* One language in sight, the others behind it */
+.openplug-languages-drop {
+	position: relative;
+	display: inline-block;
+}
+
+.openplug-languages-drop summary {
+	display: flex;
+	align-items: center;
+	gap: 0.4em;
+	padding-block: 0.25em;
+	color: inherit;
+	white-space: nowrap;
+	list-style: none;
+	cursor: pointer;
+}
+
+.openplug-languages-drop summary .openplug-languages-flag {
+	margin-inline-end: 0;
+}
+
+.openplug-languages-drop summary::-webkit-details-marker {
+	display: none;
+}
+
+.openplug-languages-drop summary::after {
+	width: 0.4em;
+	height: 0.4em;
+	margin: -0.2em 0.15em 0;
+	border: solid currentcolor;
+	border-width: 0 1.5px 1.5px 0;
+	transform: rotate(45deg);
+	content: "";
+}
+
+.openplug-languages-drop summary > svg:not(.openplug-languages-flag) {
+	flex: none;
+	width: 1.15em;
+	height: 1.15em;
+}
+
+.openplug-languages-drop .openplug-languages-list {
+	position: absolute;
+	z-index: 100;
+	inset-block-start: calc(100% + 0.4em);
+	inset-inline-end: 0;
+	flex-direction: column;
+	gap: 0;
+	min-width: 100%;
+	padding: 0.4em 0 !important;
+	border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+	border-radius: 8px;
+	background: var(--wp--preset--color--base, var(--wp--preset--color--background, #fff));
+	box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+	color: var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, #1e1e1e));
+}
+
+.openplug-languages-drop.is-up .openplug-languages-list {
+	inset-block: auto calc(100% + 0.4em);
+}
+
+.openplug-languages-drop.is-start .openplug-languages-list {
+	inset-inline: 0 auto;
+}
+
+.openplug-languages-drop .openplug-languages-list li {
+	width: 100%;
+}
+
+.openplug-languages-drop .openplug-languages-list a,
+.openplug-languages-drop .openplug-languages-off {
+	display: block;
+	padding: 0.45em 1em;
+}
+
+/* In the menu that opens on phones there is room for all of them */
+.is-menu-open .openplug-languages-drop:not(.is-top),
+.disable-default-overlay .openplug-languages-drop {
+	text-align: center;
+}
+
+.is-menu-open .openplug-languages-drop .openplug-languages-list {
+	position: static;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+}
+
+/* In a corner of the page */
+.openplug-languages-corner {
+	position: fixed;
+	z-index: 90;
+	inset-block-end: 16px;
+	inset-inline-start: 16px;
+	max-width: calc(100vw - 32px);
+	padding: 6px 16px;
+	border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+	border-radius: 20px;
+	background: var(--wp--preset--color--base, var(--wp--preset--color--background, #fff));
+	box-shadow: 0 4px 16px rgb(0 0 0 / 14%);
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, #1e1e1e));
+}
+
+.openplug-languages-corner .openplug-languages-drop .openplug-languages-list {
+	inset-block: auto calc(100% + 12px);
+	inset-inline: -16px auto;
+}
+
+/* The language of the browser */
+.openplug-languages-suggest {
+	position: fixed;
+	z-index: 95;
+	inset-block-end: 16px;
+	inset-inline: 16px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 16px;
+	box-sizing: border-box;
+	width: fit-content;
+	max-width: calc(100vw - 32px);
+	margin-inline: auto;
+	padding: 8px 20px;
+	border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+	border-radius: 12px;
+	background: var(--wp--preset--color--base, var(--wp--preset--color--background, #fff));
+	box-shadow: 0 4px 16px rgb(0 0 0 / 14%);
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--wp--preset--color--contrast, var(--wp--preset--color--foreground, #1e1e1e));
+}
+
+.openplug-languages-suggest a,
+.openplug-languages-suggest button {
+	min-height: 36px;
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	line-height: 24px;
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+	cursor: pointer;
+}
+
+.openplug-languages-suggest a {
+	font-weight: 600;
+}
+
+.openplug-languages-suggest :focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}
+
+/* Above the switcher in the corner, where there is no room for both */
+@media (max-width: 782px) {
+	body:has(.openplug-languages-corner) .openplug-languages-suggest {
+		inset-block-end: 68px;
+	}
+}
+
+@media print {
+	.openplug-languages-suggest,
+	.openplug-languages-corner {
+		display: none;
+	}
+}
