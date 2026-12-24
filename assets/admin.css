@@ -1,0 +1,891 @@
+/* Our pages: the list, the editor of a translation, the languages. The rest is in includes/settings.css. */
+
+/* The list */
+.openplug-next {
+	display: grid;
+	justify-items: start;
+	gap: 8px;
+}
+
+.openplug-next span {
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug .button-link {
+	min-height: 24px;
+}
+
+.openplug-scroll {
+	overflow-x: auto;
+}
+
+.openplug-pages td {
+	vertical-align: middle;
+}
+
+.openplug-original {
+	text-decoration: none;
+	color: var(--op-ink);
+}
+
+.openplug-original:hover {
+	text-decoration: underline;
+}
+
+.openplug-about {
+	display: block;
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug .openplug-group > .openplug-about {
+	margin: 0 0 12px;
+	font-size: 13px;
+}
+
+.openplug-pages a.openplug-state {
+	margin: -4px -8px;
+	padding: 4px 8px;
+	border-radius: 999px;
+}
+
+.openplug-pages a.openplug-state:hover {
+	background: color-mix(in srgb, currentcolor 9%, transparent);
+	text-decoration: none;
+}
+
+.openplug-pages a.openplug-state:focus-visible {
+	outline: 2px solid var(--op-accent);
+	box-shadow: none;
+}
+
+/* A text and its translation */
+.openplug-pair {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 8px 24px;
+	padding: 16px 16px;
+	border-inline-start: 3px solid transparent;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-pair[hidden],
+.openplug-panel[hidden] {
+	display: none !important;
+}
+
+.openplug-pair small {
+	display: block;
+	margin-bottom: 2px;
+	font-size: 12px;
+	color: var(--op-soft);
+}
+
+.openplug-original-text,
+.openplug-from [dir] {
+	display: block;
+	font-size: 14px;
+	line-height: 1.55;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
+.js .openplug-from .hide-if-js,
+.no-js .openplug-from .hide-if-no-js {
+	display: none;
+}
+
+.openplug-to :is(textarea, input[type="text"]),
+.openplug-rich {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	max-width: none;
+	min-height: 40px;
+	margin: 0;
+	padding: 8px 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: var(--op-paper);
+	font-family: inherit;
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--op-ink);
+	resize: vertical;
+}
+
+.openplug-to textarea[hidden] {
+	display: none;
+}
+
+.openplug-rich {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	cursor: text;
+}
+
+.openplug-to :is(textarea, input[type="text"]):focus,
+.openplug-rich:focus {
+	border-color: var(--op-accent);
+	outline: 1px solid var(--op-accent);
+	box-shadow: none;
+}
+
+.openplug-pair.is-line {
+	align-items: center;
+	padding-block: 8px;
+}
+
+.openplug-lines .openplug-pair {
+	padding-inline: 0;
+	border-inline-start: 0;
+}
+
+.openplug-lines .openplug-pair:first-child {
+	border-top: 0;
+}
+
+.openplug-body.openplug-lines {
+	padding-block: 4px 12px;
+}
+
+.openplug-copy-original {
+	margin-top: 4px;
+	font-size: 13px;
+	text-decoration: none !important;
+}
+
+.openplug-pair:not(:hover, :focus-within, .is-new) .openplug-copy-original {
+	opacity: 0;
+}
+
+/* Translated by a service */
+.openplug .openplug-fill[hidden] {
+	display: none;
+}
+
+.openplug-suggest {
+	margin-inline-start: 16px;
+}
+
+.openplug .openplug-auto-note {
+	display: none;
+	margin: 8px 0 0;
+	font-size: 13px;
+	color: var(--op-warn);
+}
+
+.openplug .is-auto .openplug-auto-note {
+	display: block;
+}
+
+.openplug .openplug-to-read {
+	margin: 0 0 16px;
+	font-size: 14px;
+	color: var(--op-ink);
+}
+
+.openplug-key {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug .openplug-key p {
+	margin: 0;
+}
+
+.openplug .openplug-sizes p {
+	margin: 8px 0;
+}
+
+.openplug-job-line progress {
+	width: min(100%, 260px);
+	margin-inline-start: 8px;
+	vertical-align: middle;
+}
+
+.openplug-failed {
+	margin: 12px 0;
+}
+
+.openplug-failed summary {
+	cursor: pointer;
+}
+
+.openplug-failed ul {
+	margin: 8px 0 0 1.4em;
+	list-style: disc;
+}
+
+/* A text that is not in the list */
+.openplug-own-fields {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 8px 24px;
+}
+
+.openplug .openplug-own-fields p {
+	margin: 0;
+}
+
+.openplug-own-fields input[type="text"] {
+	display: block;
+	width: 100%;
+	min-height: 40px;
+	margin-top: 4px;
+}
+
+@media (max-width: 782px) {
+	.openplug-own-fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Links, bold and small pictures in a sentence */
+.openplug-mark {
+	border-radius: 2px;
+	background: color-mix(in srgb, var(--op-accent) 9%, transparent);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--op-accent) 9%, transparent);
+}
+
+.openplug-mark.is-link {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	color: color-mix(in srgb, var(--op-accent) 85%, #000);
+}
+
+.openplug-mark.is-bold {
+	font-weight: 700;
+}
+
+.openplug-mark.is-italic {
+	font-style: italic;
+}
+
+.openplug-thing {
+	display: inline-block;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: var(--op-off-tint);
+	font-size: 12px;
+	line-height: 20px;
+	color: var(--op-soft);
+}
+
+.openplug-offers {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 8px;
+	margin-top: 8px;
+	font-size: 13px;
+	color: var(--op-warn);
+}
+
+.openplug-offers:empty {
+	display: none;
+}
+
+/* What has changed */
+.openplug .openplug-changes {
+	margin: 8px 0 0;
+	padding: 8px 8px;
+	border-radius: 4px;
+	background: var(--op-ground);
+	font-size: 14px;
+}
+
+.openplug-changes strong {
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--op-soft);
+}
+
+.openplug-changes [dir] {
+	font-size: 14px;
+}
+
+.openplug-changes del {
+	background: var(--op-bad-tint);
+	color: var(--op-bad);
+}
+
+.openplug-changes del + ins {
+	margin-inline-start: 4px;
+}
+
+.openplug-changes ins {
+	background: var(--op-good-tint);
+	font-weight: 600;
+	color: var(--op-good);
+}
+
+.openplug-right {
+	display: block;
+	margin-top: 8px;
+}
+
+/* The editor: the whole window, the menu of WordPress aside */
+.openplug-translating .openplug > .openplug-top {
+	display: none;
+}
+
+.openplug-translating .wrap.openplug {
+	margin-inline: 0 16px;
+}
+
+.openplug.wrap > .openplug-editor.openplug-editor {
+	max-width: none;
+}
+
+.openplug-work-top {
+	position: sticky;
+	z-index: 10;
+	top: 32px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin: 0 -16px 16px;
+	padding: 12px 24px;
+	border-bottom: 1px solid var(--op-line);
+	background: var(--op-paper);
+}
+
+.openplug-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	text-decoration: none;
+}
+
+[dir="rtl"] .openplug-back .dashicons {
+	transform: scaleX(-1);
+}
+
+.openplug-what {
+	display: flex;
+	flex: 1 1 260px;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+	min-width: 0;
+}
+
+.openplug .openplug-what h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+.openplug-what nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.openplug-into {
+	color: var(--op-soft);
+}
+
+.openplug-work-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.openplug-work-buttons .button-primary {
+	min-height: 36px;
+	padding: 0 24px;
+}
+
+.openplug-saved {
+	max-width: 46ch;
+	margin-inline-end: 8px;
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug-saved.is-wrong {
+	font-weight: 600;
+	color: var(--op-bad);
+}
+
+.openplug-work {
+	display: grid;
+	grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 24px;
+}
+
+.openplug .openplug-count-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin: 0 0 16px;
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug-count-line progress {
+	width: 140px;
+}
+
+.openplug-done-count {
+	font-weight: 600;
+	color: var(--op-ink);
+}
+
+.openplug-group {
+	margin: 0 0 16px;
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	background: var(--op-paper);
+	overflow: clip;
+}
+
+.openplug .openplug-group h2 {
+	margin: 0;
+	padding: 16px 24px;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.openplug-group h2.screen-reader-text + .openplug-pair {
+	border-top: 0;
+}
+
+.openplug-group > .openplug-about,
+.openplug-fold > p {
+	padding-inline: 24px;
+}
+
+.openplug-group > h2:has(+ .openplug-about) {
+	padding-bottom: 2px !important;
+}
+
+.openplug-group.is-changed {
+	border-color: #dba617;
+}
+
+.openplug-group.is-changed > h2 {
+	background: var(--op-warn-tint);
+	color: var(--op-warn);
+}
+
+.openplug-fold > summary {
+	cursor: pointer;
+}
+
+.openplug-fold > summary h2 {
+	display: inline-block;
+	padding-inline-start: 4px;
+}
+
+.openplug-fold > summary::marker {
+	color: var(--op-soft);
+}
+
+.openplug-fold > summary {
+	padding-inline-start: 16px;
+}
+
+.openplug-work .openplug-pair.is-changed {
+	border-inline-start-color: #dba617;
+}
+
+.openplug-work .openplug-pair.is-done {
+	border-inline-start-color: #00a32a;
+}
+
+.openplug-work .openplug-pair.is-here {
+	border-inline-start-color: var(--op-accent);
+	background: color-mix(in srgb, var(--op-accent) 4%, var(--op-paper));
+}
+
+.openplug-patterns {
+	margin: 0;
+	padding: 0 24px 16px;
+}
+
+.openplug-patterns li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+}
+
+/* What happened, with the buttons to go on */
+.openplug-said {
+	margin: 0 0 16px;
+	padding: 16px 24px;
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	background: var(--op-paper);
+	outline: 0;
+}
+
+.openplug-said.is-good {
+	border-color: #68b37a;
+	background: var(--op-good-tint);
+}
+
+.openplug-said.is-warning {
+	border-color: #dba617;
+	background: var(--op-warn-tint);
+}
+
+.openplug-said.is-bad {
+	border-color: var(--op-bad);
+	background: var(--op-bad-tint);
+}
+
+.openplug .openplug-said p {
+	max-width: 70ch;
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.openplug-said-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.openplug-said-buttons:empty {
+	display: none;
+}
+
+/* The page, next to the texts */
+.openplug-page {
+	position: sticky;
+	top: 110px;
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	background: var(--op-paper);
+	overflow: clip;
+}
+
+.openplug .openplug-page-top {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 2px 16px;
+	margin: 0;
+	padding: 8px 16px;
+	border-bottom: 1px solid var(--op-line);
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug-page iframe {
+	display: block;
+	width: 100%;
+	height: calc(100vh - 190px);
+	min-height: 320px;
+	border: 0;
+	background: #fff;
+}
+
+.openplug-page.is-broken iframe {
+	display: none;
+}
+
+.openplug-no-page {
+	padding: 24px;
+}
+
+.openplug-editor .openplug-look {
+	display: none;
+}
+
+/* The languages */
+.openplug-tongues {
+	margin: 0;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug .openplug-tongues li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	margin: 0;
+	padding: 16px 24px;
+}
+
+.openplug-tongues li + li {
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-tongue strong {
+	font-size: 14px;
+}
+
+.openplug-tongue .openplug-mood {
+	margin-inline-start: 8px;
+}
+
+.openplug-tongue .button-link {
+	font-size: 13px;
+}
+
+.openplug-tongue p {
+	margin: 2px 0 0;
+	color: var(--op-soft);
+}
+
+.openplug-tongue-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.openplug-tongue-buttons .button-link {
+	padding: 0 8px;
+}
+
+.openplug-move .dashicons {
+	margin: 0;
+}
+
+.openplug-add > summary {
+	font-size: 14px;
+	color: var(--op-accent);
+	cursor: pointer;
+}
+
+.openplug-add[open] > summary {
+	margin-bottom: 12px;
+	font-weight: 600;
+	color: var(--op-ink);
+}
+
+.openplug-picker {
+	max-width: 620px;
+	margin-bottom: 16px;
+}
+
+.openplug .openplug-picker p {
+	margin: 0 0 8px;
+}
+
+.openplug-picker [type="search"] {
+	width: 100%;
+	max-width: none;
+}
+
+.openplug-picker fieldset {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	max-height: 290px;
+	padding: 8px;
+	border: 1px solid var(--op-line);
+	border-radius: 4px;
+	overflow: auto;
+}
+
+.openplug-picker label:not(.screen-reader-text) {
+	padding: 8px 8px;
+	border-radius: 4px;
+	line-height: 1.4;
+}
+
+.openplug-picker label:hover {
+	background: var(--op-ground);
+}
+
+.openplug-picker label[hidden] {
+	display: none;
+}
+
+.openplug-picker label strong {
+	font-weight: 600;
+}
+
+.openplug-picker label span {
+	color: var(--op-soft);
+}
+
+.openplug-chosen {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.openplug-chosen:empty {
+	display: none;
+}
+
+.openplug-two {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	margin-bottom: 12px;
+}
+
+/* The site, made smaller */
+.openplug-site-preview {
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	background: var(--op-paper);
+	overflow: hidden;
+}
+
+.openplug-screen {
+	position: relative;
+	height: 340px;
+	overflow: hidden;
+}
+
+.openplug-screen iframe {
+	position: absolute;
+	inset: 0 auto auto 0;
+	border: 0;
+	transform-origin: 0 0;
+}
+
+.openplug .openplug-setup:has(.openplug-site-preview).card {
+	max-width: 880px;
+}
+
+@media (max-width: 1100px) {
+	.openplug-work {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.openplug-editor .openplug-look {
+		display: inline-block;
+	}
+
+	.openplug-page {
+		display: none;
+	}
+
+	.is-page .openplug-texts {
+		display: none;
+	}
+
+	.is-page .openplug-page {
+		position: static;
+		display: block;
+	}
+}
+
+@media (max-width: 782px) {
+	.openplug-translating .wrap.openplug {
+		margin-inline: 0 8px;
+	}
+
+	.openplug-work-top {
+		top: 46px;
+		gap: 8px 12px;
+		margin: 0 -8px 12px;
+		padding: 8px 12px;
+	}
+
+	.openplug-back span:not(.dashicons) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.openplug-back {
+		min-width: 32px;
+		min-height: 40px;
+	}
+
+	.openplug-what {
+		flex: 1 1 0;
+	}
+
+	.openplug .openplug-what h1 {
+		font-size: 16px;
+	}
+
+	.openplug-work-buttons {
+		width: 100%;
+		justify-content: flex-start;
+	}
+
+	.openplug-saved {
+		flex: 1 1 100%;
+		order: 3;
+		max-width: none;
+	}
+
+	.openplug-saved:empty {
+		display: none;
+	}
+
+	.openplug-work-buttons .button {
+		flex: 1;
+	}
+
+	.openplug-pair {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 12px;
+	}
+
+	.openplug-lines .openplug-pair {
+		padding-inline: 0;
+	}
+
+	.openplug-to :is(textarea, input[type="text"]),
+	.openplug-rich {
+		font-size: 16px;
+	}
+
+	.openplug-hint {
+		display: none;
+	}
+
+	.openplug-pair .openplug-copy-original {
+		min-height: 32px;
+		opacity: 1 !important;
+	}
+
+	.openplug-page iframe {
+		height: calc(100vh - 220px);
+	}
+
+	.openplug .openplug-tongues li {
+		padding-inline: 16px;
+	}
+
+
+	.openplug .openplug-pages.wp-list-table > tbody > tr {
+		padding-inline-start: 16px;
+	}
+
+	.openplug-pages thead {
+		display: none;
+	}
+
+	.openplug-pages a.openplug-state {
+		min-height: 32px;
+		margin: 0 -8px;
+	}
+
+	.openplug-next,
+	.openplug-next .button {
+		width: 100%;
+	}
+}

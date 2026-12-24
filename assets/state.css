@@ -1,0 +1,58 @@
+/* A state: an icon and a word, never the color alone. */
+.openplug-state {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 13px;
+	line-height: 1.4;
+	white-space: nowrap;
+	color: #50575e;
+}
+
+.openplug-state .dashicons {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	line-height: 18px;
+}
+
+.openplug-state.is-ready,
+.openplug-state.is-original {
+	color: #00701a;
+}
+
+.openplug-state.is-changed,
+.openplug-state.is-waiting {
+	color: #7a4d00;
+}
+
+.openplug-state.is-review {
+	color: #1d4fa3;
+}
+
+a.openplug-state {
+	margin-right: 8px;
+	text-decoration: none;
+}
+
+a.openplug-state:hover {
+	text-decoration: underline;
+}
+
+.column-openplug_languages {
+	width: 118px;
+}
+
+.openplug-box li,
+.openplug-panel-links li {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.openplug-panel-links {
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}

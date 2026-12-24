@@ -1,0 +1,303 @@
+/* The Dashboard and the Tasks: languages, ways to translate, choosing pages, people. */
+
+/* Languages, and how far each one is */
+.openplug-cards,
+.openplug-ways {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+	gap: 16px;
+	margin: 0 0 24px;
+	padding: 0;
+	list-style: none;
+}
+
+.openplug-cards > li,
+.openplug-ways > li {
+	margin: 0;
+	padding: 16px 24px;
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	background: var(--op-paper);
+}
+
+.openplug .openplug-cards h2 {
+	margin: 0;
+	padding: 0;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.openplug-cards h2 a {
+	text-decoration: none;
+	color: var(--op-ink);
+}
+
+.openplug-cards h2 a:hover {
+	text-decoration: underline;
+}
+
+.openplug .openplug-cards p {
+	margin: 2px 0 8px;
+	color: var(--op-soft);
+}
+
+.openplug-cards progress {
+	width: 100%;
+	height: 8px;
+	accent-color: var(--op-accent);
+}
+
+.openplug-card-states {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.openplug .openplug-card-states li {
+	margin: 0;
+}
+
+.openplug-card-states a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 30px;
+	text-decoration: none;
+	color: var(--op-ink);
+}
+
+.openplug-card-states a:hover {
+	text-decoration: underline;
+}
+
+/* Three ways, none better than the others */
+.openplug-ways > li {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.openplug-ways > li > .dashicons {
+	width: 28px;
+	height: 28px;
+	font-size: 28px;
+	color: var(--op-accent);
+}
+
+.openplug .openplug-ways h3 {
+	margin: 8px 0 4px;
+	font-size: 16px;
+}
+
+.openplug .openplug-ways p {
+	margin: 0 0 12px;
+}
+
+.openplug .openplug-ways .openplug-way-go {
+	margin-top: auto;
+}
+
+.openplug-ways details {
+	width: 100%;
+}
+
+.openplug-ways summary {
+	cursor: pointer;
+}
+
+.openplug-ways textarea {
+	width: 100%;
+	margin-top: 8px;
+}
+
+/* Choosing pages */
+.openplug-bulk-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin: 0 0 12px;
+	padding: 12px 16px;
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	background: var(--op-paper);
+}
+
+/* Until something is chosen there is nothing to do with it. After, it follows who scrolls. */
+.openplug .openplug-bulk-bar.is-empty > :not(.openplug-bulk-which) {
+	display: none;
+}
+
+.openplug-bulk-bar.is-empty {
+	padding: 0 12px;
+	border-color: transparent;
+	background: none;
+}
+
+.openplug-bulk-bar:not(.is-empty) {
+	position: sticky;
+	z-index: 20;
+	top: calc(var(--wp-admin--admin-bar--height, 32px) + 8px);
+	box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+}
+
+@media (max-width: 782px) {
+	.openplug-bulk-bar:not(.is-empty) {
+		position: static; /* It would cover half of the list. */
+	}
+}
+
+.openplug-other-service summary {
+	padding: 8px 0;
+	cursor: pointer;
+}
+
+.openplug-bulk-bar [hidden] {
+	display: none !important;
+}
+
+.openplug-bulk-which,
+.openplug-bulk-what,
+.openplug-bulk-languages {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+}
+
+.openplug-bulk-languages legend {
+	float: left;
+	margin-inline-end: 8px;
+	padding: 0;
+}
+
+.openplug-bulk-count {
+	font-weight: 600;
+}
+
+.openplug-bulk-more {
+	flex-basis: 100%;
+}
+
+fieldset.openplug-bulk-more {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+}
+
+.openplug .openplug-bulk-bar p {
+	margin: 0;
+}
+
+.openplug-bulk-more p > label[for],
+.openplug-task-more p > label[for] {
+	display: block;
+	margin-bottom: 2px;
+}
+
+.openplug-pages tr.is-chosen > td {
+	background: color-mix(in srgb, var(--op-accent) 8%, transparent);
+}
+
+.openplug-cell {
+	text-decoration: none;
+}
+
+.openplug-pages td form {
+	margin-top: 8px;
+}
+
+.openplug-about.is-late {
+	font-weight: 600;
+	color: #7a4d00;
+}
+
+.openplug-found-pairs {
+	margin: 8px 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+/* Tasks and people */
+.openplug-tasks,
+.openplug-people {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.openplug .openplug-tasks > li,
+.openplug .openplug-people > li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px 24px;
+	margin: 0;
+	padding: 16px 24px;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-task {
+	flex: 1 1 300px;
+	min-width: 0;
+}
+
+.openplug-task strong {
+	font-size: 14px;
+}
+
+.openplug-task blockquote {
+	margin: 8px 0 0;
+	padding-inline-start: 12px;
+	border-inline-start: 3px solid var(--op-line);
+	overflow-wrap: anywhere;
+}
+
+.openplug-task-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.openplug-task-more summary {
+	min-height: 30px;
+	line-height: 30px;
+	cursor: pointer;
+	color: var(--op-accent);
+}
+
+.openplug-task-more[open] {
+	flex-basis: 100%;
+}
+
+.openplug-task-more :is(textarea, select) {
+	width: 100%;
+	max-width: 420px;
+}
+
+.openplug-person-languages label {
+	display: inline-block;
+	margin-inline-end: 16px;
+}
+
+@media (max-width: 782px) {
+	.openplug-bulk-bar,
+	.openplug-bulk-what {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.openplug-bulk-bar label,
+	.openplug-card-states a,
+	.openplug-person-languages label {
+		min-height: 40px;
+	}
+
+	/* Without boxes to choose the row starts at the edge: see admin.css. */
+	.openplug .openplug-pages.wp-list-table > tbody > tr:has(> .check-column) {
+		padding-inline-start: 52px;
+	}
+}
