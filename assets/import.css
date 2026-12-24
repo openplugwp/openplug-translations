@@ -1,0 +1,157 @@
+/* The import from another plugin, and the files for translators. Colors come from includes/settings.css. */
+
+.openplug-ways {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+}
+
+/* The steps from one plugin to the other */
+.openplug .openplug-way {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug .openplug-way > li {
+	display: grid;
+	grid-template-columns: 32px minmax(0, 1fr);
+	gap: 16px;
+	margin: 0;
+	padding: 16px 24px;
+	color: var(--op-soft);
+	counter-increment: step;
+}
+
+.openplug-way > li + li {
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-way > li::before {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border: 1px solid var(--op-line);
+	border-radius: 50%;
+	font-weight: 600;
+	content: counter(step);
+}
+
+.openplug-way > .is-now,
+.openplug-way > .is-done strong {
+	color: var(--op-ink);
+}
+
+.openplug .openplug-way > .is-now {
+	background: var(--op-ground);
+}
+
+.openplug-way > .is-now::before {
+	border-color: var(--op-accent);
+	background: var(--op-accent);
+	color: #fff;
+}
+
+.openplug-way .openplug-mood {
+	margin-inline-start: 8px;
+}
+
+.openplug-way p {
+	max-width: 70ch;
+	margin: 4px 0 8px;
+}
+
+.openplug-way form {
+	display: inline-block;
+	margin-inline-end: 16px;
+}
+
+/* Choices */
+.openplug-import-choice {
+	margin: 0 0 16px;
+}
+
+.openplug-import-choice legend {
+	padding: 0;
+	font-weight: 600;
+}
+
+.openplug-import-choice > label,
+.openplug-file-list label {
+	display: block;
+	margin: 8px 0;
+}
+
+.openplug-file-list label[hidden] {
+	display: none;
+}
+
+.openplug-file-pages {
+	margin: 8px 0;
+}
+
+.openplug-file-list {
+	max-height: 280px;
+	padding: 4px 12px;
+	overflow: auto;
+	border: 1px solid var(--op-line);
+}
+
+/* Lists and tables */
+.openplug .openplug-import-lines {
+	max-width: 75ch;
+	margin: 0 0 0 1.4em;
+	list-style: disc;
+}
+
+[dir="rtl"] .openplug .openplug-import-lines {
+	margin: 0 1.4em 0 0;
+}
+
+.openplug .openplug-import-table {
+	border-width: 1px 0 0;
+	box-shadow: none;
+}
+
+.openplug-import-table th,
+.openplug-import-table td {
+	padding: 8px 24px;
+	text-align: start;
+	vertical-align: top;
+	overflow-wrap: anywhere;
+}
+
+.openplug-import-table tbody th {
+	font-weight: 400;
+}
+
+.openplug-file-page {
+	padding: 12px 0;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-file-page summary {
+	cursor: pointer;
+}
+
+#openplug-import progress {
+	width: 100%;
+	height: 12px;
+}
+
+@media (max-width: 782px) {
+
+	.openplug .openplug-way > li,
+	.openplug-import-table th,
+	.openplug-import-table td {
+		padding-inline: 16px;
+	}
+
+	.openplug-import-choice > label,
+	.openplug-file-list label {
+		padding: 8px 0;
+	}
+}
