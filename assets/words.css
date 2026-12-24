@@ -1,0 +1,116 @@
+/* The glossary and how the site speaks. */
+
+.openplug-soft {
+	color: var(--op-soft);
+}
+
+.openplug-tones {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	gap: 16px 32px;
+	margin: 16px 0;
+}
+
+.openplug-tones legend {
+	margin-bottom: 6px;
+	padding: 0;
+	font-weight: 600;
+}
+
+.openplug-tones label {
+	display: block;
+	padding: 4px 0;
+	line-height: 1.5;
+}
+
+.openplug-body label[for="openplug-about"],
+.openplug-word-fields label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.openplug-word-fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: 12px 24px;
+}
+
+.openplug .openplug-word-fields p {
+	margin: 0;
+}
+
+.openplug-word-fields input {
+	width: 100%;
+}
+
+.openplug-word-how {
+	margin: 16px 0;
+}
+
+.openplug-word-how > label {
+	display: block;
+	padding: 4px 0;
+}
+
+.openplug-word-in {
+	margin: 8px 0 0;
+	padding-inline-start: 24px;
+}
+
+.openplug-word-in[hidden],
+.openplug-words tr[hidden],
+.openplug-none-found[hidden] {
+	display: none !important;
+}
+
+.openplug-words td {
+	vertical-align: top;
+	overflow-wrap: anywhere;
+}
+
+.openplug-word-actions {
+	display: flex;
+	gap: 16px;
+	margin-top: 4px;
+	font-size: 13px;
+}
+
+.openplug-word-one {
+	display: block;
+}
+
+.openplug-word-one small {
+	display: inline-block;
+	min-width: 72px;
+	color: var(--op-soft);
+}
+
+.openplug .openplug-follow p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 8px;
+}
+
+.openplug-file {
+	max-height: 420px;
+	margin-bottom: 16px;
+	overflow: auto;
+}
+
+@media (max-width: 782px) {
+	.openplug-tones label,
+	.openplug-word-how > label {
+		padding: 8px 0;
+	}
+
+	.openplug-word-in {
+		padding-inline-start: 0;
+	}
+
+	.openplug-word-actions {
+		gap: 24px;
+		min-height: 32px;
+	}
+}
