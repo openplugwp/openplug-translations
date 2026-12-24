@@ -1,0 +1,2325 @@
+/*
+ * The pages of a plugin. At home in WordPress: its colors, its fields. We add order, space and state.
+ * One design for all of them, written in DESIGN.md: spaces are 4 8 12 16 24 32, texts 12 13 14 16 20, controls are
+ * 36 high (28 the small ones), corners 4 for controls, 8 for panels, round for pills. scripts/design.mjs checks it.
+ *
+ * Shared by the OpenPlugWP plugins: edit sdk/ui/settings.css, not the copies.
+ */
+.openplug,
+.openplug-toasts,
+.openplug-dialog {
+	--op-accent: var(--wp-admin-theme-color, #3858e9);
+	--op-ink: #1e1e1e;
+	--op-soft: #50575e;
+	--op-line: #e2e4e7;
+	--op-paper: #fff;
+	--op-ground: #f6f7f7;
+	--op-good: #00701a;
+	--op-good-tint: #e6f4ea;
+	--op-warn: #7a4d00;
+	--op-warn-tint: #fdf1d8;
+	--op-bad: #b32d2e;
+	--op-bad-tint: #fbeaea;
+	--op-off-tint: #eceef0;
+	--op-edge: #c3c4c7;
+	--op-chosen: color-mix(in srgb, var(--op-accent) 10%, #fff);
+	--op-chosen-ink: color-mix(in srgb, var(--op-accent) 80%, #000);
+	--op-round: 8px;
+	--op-wide: 1280px;
+	--op-tall: 36px;
+	--op-low: 28px;
+}
+
+.wrap.openplug {
+	margin-top: 0;
+	color: var(--op-ink);
+}
+
+/* Everything on a page has the same two edges, whatever it is */
+.wrap.openplug.openplug > :not(.openplug-top, .openplug-setup, .openplug-editor) {
+	box-sizing: border-box;
+	max-width: var(--op-wide);
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.openplug p,
+.openplug li {
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+/* Top of the page, as wide as the window */
+.openplug-top {
+	margin: 0 -20px 24px -22px; /* The margins of WordPress. */
+	padding: 24px 20px 0 22px; /* The margins of WordPress. */
+	border-bottom: 1px solid var(--op-line);
+	background: var(--op-paper);
+}
+
+.openplug-name {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	max-width: var(--op-wide);
+	margin: 0 auto;
+	padding-bottom: 16px;
+}
+
+.openplug .openplug-top h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.openplug .openplug-intro {
+	max-width: 80ch;
+	margin: 0;
+	color: var(--op-soft);
+}
+
+.openplug-icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 8px;
+	background: var(--op-chosen);
+}
+
+.openplug-icon svg {
+	width: 24px;
+	height: 24px;
+}
+
+.openplug .nav-tab-wrapper { /* 8px wider on each side: the space around the words of a tab */
+	display: flex;
+	gap: 8px;
+	margin: 0 max(-8px, calc((100% - var(--op-wide)) / 2 - 8px));
+	padding: 0;
+	border: 0;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.openplug .nav-tab {
+	position: relative;
+	flex: none;
+	float: none;
+	margin: 0;
+	padding: 8px 8px 12px;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--op-soft);
+	transition: color 0.2s;
+}
+
+.openplug .nav-tab:hover {
+	color: var(--op-ink);
+}
+
+.openplug .nav-tab:focus-visible {
+	outline: 2px solid var(--op-accent);
+	outline-offset: -2px;
+	box-shadow: none;
+}
+
+.openplug .nav-tab-active,
+.openplug .nav-tab-active:hover {
+	color: var(--op-ink);
+}
+
+/* The line under the open tab. It slides to the next one: see settings.js */
+.openplug .nav-tab-active::after {
+	content: "";
+	position: absolute;
+	right: 8px;
+	bottom: 0;
+	left: 8px;
+	height: 2px;
+	background: var(--op-accent);
+	transform-origin: 0 50%;
+}
+
+/* The ring is for who moves with the keyboard: a click does not need it */
+.openplug :is(a, summary):focus:not(:focus-visible) {
+	outline: none;
+	box-shadow: none;
+}
+
+.openplug-count {
+	display: inline-block;
+	min-width: 20px;
+	box-sizing: border-box;
+	margin-left: 4px;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: var(--op-bad-tint);
+	font-size: 12px;
+	line-height: 20px;
+	text-align: center;
+	color: var(--op-bad);
+}
+
+.openplug > .notice,
+.openplug > .updated,
+.openplug > .error {
+	margin: 0 0 16px;
+}
+
+/* Groups */
+.openplug .openplug-panel.card {
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: none;
+	margin: 0 0 16px;
+	padding: 0;
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	background: var(--op-paper);
+	box-shadow: none;
+	scroll-margin-top: 48px;
+}
+
+.openplug-head {
+	padding: 16px 24px;
+}
+
+.openplug .openplug-panel h2 {
+	margin: 0;
+	padding: 0;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.openplug .openplug-head p,
+.openplug-head h2 + span {
+	display: block;
+	max-width: 75ch;
+	margin: 4px 0 0;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--op-soft);
+}
+
+.openplug-body {
+	padding: 24px;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-body > :first-child {
+	margin-top: 0;
+}
+
+.openplug-body > :last-child {
+	margin-bottom: 0;
+}
+
+.openplug-body > p {
+	max-width: 75ch;
+}
+
+.openplug-columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+	gap: 24px 32px;
+}
+
+.openplug-columns h3 {
+	margin: 0 0 4px;
+	font-size: 14px;
+}
+
+/* What few people need stays closed */
+details.openplug-panel > summary {
+	position: relative;
+	padding-right: 56px;
+	border-radius: var(--op-round);
+	cursor: pointer;
+	list-style: none;
+}
+
+details.openplug-panel > summary::-webkit-details-marker {
+	display: none;
+}
+
+details.openplug-panel > summary::after {
+	position: absolute;
+	top: 50%;
+	right: 24px;
+	width: 7px;
+	height: 7px;
+	margin-top: -8px;
+	border: solid var(--op-soft);
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	content: "";
+}
+
+details.openplug-panel[open] > summary::after {
+	margin-top: -1px;
+	transform: rotate(225deg);
+}
+
+.openplug summary:focus-visible {
+	outline: 2px solid var(--op-accent);
+	outline-offset: -2px;
+}
+
+/* How things are */
+.openplug-status .openplug-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	padding: 24px;
+}
+
+.openplug-status .openplug-head > div:not(.openplug-action) {
+	flex: 1 1 22em;
+}
+
+.openplug .openplug-status h2 {
+	font-size: 20px;
+	line-height: 1.3;
+	text-wrap: balance;
+}
+
+.openplug-face {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--op-off-tint);
+	color: var(--op-soft);
+}
+
+.openplug-face .dashicons {
+	width: 24px;
+	height: 24px;
+	font-size: 24px;
+}
+
+.openplug-good .openplug-face {
+	background: var(--op-good-tint);
+	color: var(--op-good);
+}
+
+.openplug-warning .openplug-face {
+	background: var(--op-warn-tint);
+	color: var(--op-warn);
+}
+
+.openplug-warning .openplug-face .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+}
+
+.openplug-bad .openplug-face {
+	background: var(--op-bad-tint);
+	color: var(--op-bad);
+}
+
+.openplug-action {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.openplug-action form,
+.openplug-action p {
+	margin: 0;
+	padding: 0;
+}
+
+.openplug-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 16px 24px;
+	margin: 0;
+	padding: 16px 24px;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-facts dt {
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug-facts dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+/* Buttons: one is the main one, the others are quiet */
+:is(.openplug, .openplug-dialog) .button {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: auto;
+	min-height: var(--op-tall);
+	margin: 0;
+	padding: 4px 16px;
+	border-radius: 4px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-decoration: none;
+	white-space: normal;
+}
+
+:is(.openplug, .openplug-dialog) .button:not(.button-primary, .button-link, :disabled, .disabled) {
+	border-color: var(--op-edge);
+	background: var(--op-paper);
+	color: var(--op-ink);
+}
+
+:is(.openplug, .openplug-dialog) .button:not(.button-primary, .button-link, :disabled, .disabled):hover {
+	border-color: var(--op-soft);
+	background: var(--op-ground);
+}
+
+:is(.openplug, .openplug-dialog) .button:focus-visible {
+	outline: 2px solid var(--op-accent);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+:is(.openplug, .openplug-dialog) .button.button-small {
+	min-height: var(--op-low);
+	padding: 0 12px;
+	font-size: 13px;
+}
+
+.openplug .button[hidden] {
+	display: none;
+}
+
+.openplug .button-link {
+	font-size: inherit;
+}
+
+/* Fields */
+:is(.openplug, .openplug-dialog) :is(select, input:is([type="text"], [type="search"], [type="email"], [type="url"], [type="number"], [type="password"], [type="date"], [type="time"])) {
+	box-sizing: border-box;
+	min-height: var(--op-tall);
+	margin: 0;
+	padding-block: 0;
+	border-color: #8c8f94;
+	border-radius: 4px;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+:is(.openplug, .openplug-dialog) :is(input:is([type="text"], [type="search"], [type="email"], [type="url"], [type="number"], [type="password"])) {
+	padding-inline: 12px;
+}
+
+:is(.openplug, .openplug-dialog) textarea {
+	padding: 8px 12px;
+	border-color: #8c8f94;
+	border-radius: 4px;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* A menu that opens under its button */
+.openplug-menu {
+	position: relative;
+}
+
+.openplug-menu > summary {
+	list-style: none;
+	cursor: pointer;
+}
+
+.openplug-menu > summary::-webkit-details-marker {
+	display: none;
+}
+
+.openplug-menu > summary:not(.button)::after,
+.openplug-menu > summary.is-list::after {
+	display: inline-block;
+	width: 5px;
+	height: 5px;
+	margin: -4px 0 0 4px;
+	border: solid currentcolor;
+	border-width: 0 1.5px 1.5px 0;
+	transform: rotate(45deg);
+	content: "";
+}
+
+.openplug-menu-list {
+	position: absolute;
+	z-index: 100;
+	top: calc(100% + 4px);
+	right: 0;
+	box-sizing: border-box;
+	min-width: 200px;
+	max-width: min(400px, calc(100vw - 32px));
+	max-height: 320px;
+	margin: 0;
+	padding: 4px;
+	overflow: auto;
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	background: var(--op-paper);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+}
+
+.openplug-menu-list li {
+	margin: 0;
+}
+
+.openplug .openplug-menu-list :is(a, button) {
+	box-sizing: border-box;
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	width: 100%;
+	min-height: 32px;
+	padding: 4px 12px;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	font-size: 14px;
+	line-height: 24px;
+	text-align: start;
+	text-decoration: none;
+	color: var(--op-ink);
+	cursor: pointer;
+}
+
+.openplug .openplug-menu-list :is(a, button):is(:hover, :focus-visible) {
+	outline: 0;
+	background: var(--op-ground);
+	box-shadow: none;
+}
+
+.openplug .openplug-menu-list span {
+	color: var(--op-soft);
+}
+
+/* A state in one or two words */
+.openplug-mood {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--op-soft);
+}
+
+.openplug-mood::before {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #8c8f94;
+	content: "";
+}
+
+.openplug-mood.openplug-good::before {
+	background: #00a32a;
+}
+
+.openplug-mood.openplug-warning::before {
+	background: #dba617;
+}
+
+.openplug-mood.openplug-bad::before {
+	background: #d63638;
+}
+
+/* What is left to do */
+.openplug .openplug-todo li {
+	display: grid;
+	grid-template-columns: 88px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 4px 16px;
+	margin: 0;
+	padding: 16px 24px;
+}
+
+.openplug-todo-do {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 4px;
+}
+
+.openplug-later.button-link {
+	color: var(--op-soft);
+	font-size: 13px;
+	text-decoration: none;
+}
+
+.openplug-later.button-link:is(:hover, :focus-visible) {
+	color: var(--op-ink);
+	text-decoration: underline;
+}
+
+.openplug-more {
+	margin: 0 0 24px;
+}
+
+.openplug-more > summary {
+	width: fit-content;
+	margin-bottom: 12px;
+	padding: 8px 0;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--op-accent);
+}
+
+.openplug-put-off {
+	color: var(--op-soft);
+}
+
+/* From one plugin to the others */
+.openplug-tools {
+	align-self: center;
+	margin-left: auto;
+}
+
+.openplug .openplug-tools-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(190px, 1fr));
+	gap: 16px;
+	width: max-content;
+	max-width: min(560px, calc(100vw - 32px));
+	max-height: calc(100vh - 160px);
+	padding: 16px;
+}
+
+.openplug .openplug-tools-list h2 {
+	margin: 0 0 4px 12px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--op-soft);
+}
+
+.openplug-tools-list ul {
+	margin: 0;
+}
+
+.openplug-tools-list li {
+	margin: 0;
+}
+
+.openplug .openplug-tools-list a {
+	align-items: center;
+	justify-content: flex-start;
+	gap: 8px;
+}
+
+.openplug .openplug-tools-list a[aria-current] {
+	background: var(--op-chosen);
+	font-weight: 500;
+	color: var(--op-chosen-ink);
+}
+
+.openplug-tools-list .openplug-icon {
+	flex: none;
+	width: 26px;
+	height: 26px;
+	border-radius: 4px;
+}
+
+.openplug-tools-list .openplug-icon svg {
+	width: 16px;
+	height: 16px;
+}
+
+.openplug-tools-list > p {
+	grid-column: 1 / -1;
+	margin: 0;
+	padding-top: 12px;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-todo li + li {
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-todo p {
+	max-width: 70ch;
+	margin: 2px 0 0;
+	color: var(--op-soft);
+}
+
+.openplug-todo strong + .openplug-from {
+	margin-left: 8px;
+}
+
+.openplug-from {
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug-changes {
+	margin: 0;
+}
+
+.openplug .openplug-changes > li {
+	display: grid;
+	grid-template-columns: 32px minmax(0, 1fr) auto;
+	align-items: start;
+	gap: 8px 16px;
+	margin: 0;
+	padding: 16px 24px;
+}
+
+.openplug-changes > li + li {
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-changes .openplug-icon {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+}
+
+.openplug-changes .openplug-icon svg {
+	width: 20px;
+	height: 20px;
+}
+
+.openplug-changes p {
+	margin: 0;
+}
+
+.openplug-changes > li > div {
+	padding-top: 4px;
+}
+
+.openplug-changes > li > div > strong {
+	margin-inline-end: 4px;
+}
+
+.openplug-changes > li > div > a:not(:hover) {
+	text-decoration: none;
+}
+
+.openplug-changes > li > .openplug-from {
+	padding-top: 4px;
+}
+
+.openplug-changes .is-undone strong {
+	font-weight: 500;
+	color: var(--op-soft);
+}
+
+.openplug-changes details {
+	margin-top: 4px;
+	font-size: 13px;
+}
+
+.openplug-changes table {
+	width: 100%;
+	margin-top: 8px;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.openplug-changes :is(td, th) {
+	padding: 8px 12px 8px 0;
+	border-top: 1px solid var(--op-line);
+	font-size: 13px;
+	font-weight: 400;
+	text-align: start;
+	vertical-align: top;
+	overflow-wrap: anywhere;
+}
+
+.openplug-changes thead :is(td, th) {
+	border: 0;
+	color: var(--op-soft);
+}
+
+.openplug-changes td i {
+	color: var(--op-soft);
+}
+
+@media (max-width: 782px) {
+	.openplug .openplug-changes > li {
+		gap: 8px 12px;
+		padding: 16px;
+	}
+
+	.openplug-changes thead {
+		position: absolute;
+		clip-path: inset(50%);
+	}
+
+	.openplug-changes :is(tbody, tr, td, th) {
+		display: block;
+	}
+
+	.openplug-changes tr {
+		padding: 8px 0;
+		border-top: 1px solid var(--op-line);
+	}
+
+	.openplug-changes tbody :is(td, th) {
+		padding: 0;
+		border: 0;
+	}
+
+	.openplug-changes tbody th {
+		font-weight: 600;
+	}
+
+	.openplug-changes td::before {
+		content: attr(data-name) ": ";
+		color: var(--op-soft);
+	}
+}
+
+.openplug-pages-of {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	margin: 0 0 16px;
+}
+
+/* Home */
+.openplug-members {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+	gap: 16px;
+	margin: 0 0 32px;
+}
+
+.openplug-member {
+	margin: 0;
+}
+
+.openplug-member a {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	height: 100%;
+	padding: 16px 24px 24px;
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	background: var(--op-paper);
+	text-decoration: none;
+	color: var(--op-ink);
+	transition: border-color 0.15s;
+}
+
+.openplug-member a:hover {
+	border-color: var(--op-accent);
+}
+
+.openplug-member a:focus-visible {
+	outline: 2px solid var(--op-accent);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.openplug-member .openplug-icon {
+	margin-bottom: 8px;
+}
+
+.openplug-member strong {
+	font-size: 14px;
+}
+
+.openplug-number {
+	margin-top: 8px;
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug-number b {
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--op-ink);
+}
+
+/* Switches */
+.openplug-switches {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	gap: 16px;
+	margin: 0 0 16px;
+}
+
+.openplug .openplug-switch.card {
+	min-width: 0;
+	max-width: none;
+	margin: 0;
+	padding: 16px 24px;
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	box-shadow: none;
+}
+
+.openplug-switch label {
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.openplug-switch p {
+	margin: 4px 0 0;
+	color: var(--op-soft);
+}
+
+.openplug-switch form > p:first-of-type {
+	padding-right: 56px;
+}
+
+.js .openplug-switch input[type="checkbox"] {
+	position: absolute;
+	right: 0;
+	width: 40px;
+	height: 24px;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.openplug-knob {
+	display: none;
+}
+
+.js .openplug-knob {
+	display: block;
+	flex: none;
+	width: 36px;
+	height: 20px;
+	border: 1px solid #757575;
+	border-radius: 11px;
+	background: var(--op-paper);
+	transition: background 0.15s, border-color 0.15s;
+}
+
+.openplug-knob::after {
+	display: block;
+	width: 12px;
+	height: 12px;
+	margin: 4px;
+	border-radius: 50%;
+	background: #757575;
+	transition: transform 0.15s, background 0.15s;
+	content: "";
+}
+
+.openplug-switch input:checked + .openplug-knob {
+	border-color: var(--op-accent);
+	background: var(--op-accent);
+}
+
+.openplug-switch input:checked + .openplug-knob::after {
+	background: #fff;
+	transform: translateX(16px);
+}
+
+.openplug-switch input:focus-visible + .openplug-knob {
+	outline: 2px solid var(--op-accent);
+	outline-offset: 2px;
+}
+
+.openplug .is-busy {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.openplug .openplug-wrong {
+	padding: 0;
+	color: var(--op-bad);
+}
+
+/* First steps */
+.openplug .openplug-setup.card {
+	max-width: 760px;
+	margin: 0 auto 24px;
+}
+
+.openplug-steps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin: 0;
+	padding: 16px 32px;
+	border-bottom: 1px solid var(--op-line);
+	list-style: none;
+}
+
+.openplug .openplug-steps li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug-steps span {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--op-off-tint);
+	font-weight: 600;
+}
+
+.openplug-steps [aria-current] {
+	font-weight: 600;
+	color: var(--op-ink);
+}
+
+.openplug-steps [aria-current] span {
+	background: var(--op-accent);
+	color: #fff;
+}
+
+.openplug-steps .is-done span {
+	background: var(--op-good-tint);
+	color: var(--op-good);
+}
+
+.openplug-step {
+	padding: 32px;
+}
+
+.openplug .openplug-setup .openplug-step h2 {
+	font-size: 20px;
+	text-wrap: balance;
+}
+
+.openplug .openplug-lead {
+	max-width: 65ch;
+	margin: 4px 0 24px;
+	font-size: 14px;
+	color: var(--op-soft);
+}
+
+.openplug-more {
+	margin-top: 8px;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-more summary {
+	padding: 12px 0;
+	font-size: 14px;
+	color: var(--op-accent);
+	cursor: pointer;
+}
+
+.openplug-found {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 16px;
+	padding: 16px 16px;
+	border-radius: var(--op-round);
+	background: var(--op-good-tint);
+}
+
+.openplug .openplug-found p {
+	margin: 0;
+}
+
+.openplug-step-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 32px;
+}
+
+.openplug .button.button-hero {
+	min-height: var(--op-tall);
+	padding: 4px 24px;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.openplug-step-buttons .button-link {
+	margin-left: auto;
+	color: var(--op-soft);
+}
+
+.openplug .openplug-step .form-table tr {
+	display: block;
+	padding: 8px 0;
+	border: 0;
+}
+
+.openplug .openplug-step .form-table tr.openplug-hidden {
+	display: none;
+}
+
+.openplug .openplug-step .form-table :is(th, td) {
+	display: block;
+	width: auto;
+	padding: 0 0 8px;
+}
+
+/* Settings */
+.openplug-layout.has-index {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr);
+	align-items: start;
+	gap: 32px;
+}
+
+.openplug-layout.has-preview {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 24px;
+}
+
+.openplug-layout.has-index.has-preview {
+	grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.openplug-index,
+.openplug-preview {
+	position: sticky;
+	top: 48px;
+}
+
+.openplug-index p,
+.openplug-index ul {
+	margin: 0 0 12px;
+}
+
+.openplug-index input {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+}
+
+.openplug .openplug-index li {
+	margin: 0;
+}
+
+.openplug-index a {
+	display: block;
+	padding: 8px 12px;
+	border-radius: 4px;
+	line-height: 1.4;
+	text-decoration: none;
+	color: var(--op-soft);
+}
+
+.openplug-index a:hover {
+	color: var(--op-ink);
+}
+
+.openplug-index a[aria-current] {
+	background: var(--op-chosen);
+	font-weight: 500;
+	color: var(--op-chosen-ink);
+}
+
+.openplug .form-table {
+	margin: 0;
+}
+
+.openplug-panel .form-table tr {
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-panel .form-table th {
+	width: 200px;
+	padding: 24px 0 16px 24px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.openplug-panel .form-table td {
+	padding: 16px 24px;
+	font-size: 14px;
+}
+
+.has-preview .form-table :is(th, td) {
+	display: block;
+	width: auto;
+	padding: 0 24px 16px;
+}
+
+.has-preview .form-table th {
+	padding: 16px 24px 8px;
+}
+
+.openplug-panel .form-table :is(textarea, .regular-text) {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 640px;
+}
+
+.openplug-panel .form-table textarea {
+	max-width: 640px;
+}
+
+.openplug .form-table p.description {
+	max-width: 62ch;
+	margin-top: 8px;
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug-panel fieldset {
+	min-width: 0;
+}
+
+.openplug .form-table fieldset label:not(.openplug-choice) {
+	display: inline-block;
+	max-width: 62ch;
+	margin: 4px 0 !important;
+}
+
+.openplug .form-table fieldset label .description {
+	display: block;
+	margin-left: 24px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--op-soft);
+}
+
+.js .openplug-hidden,
+.openplug .button[hidden],
+.openplug .openplug-out {
+	display: none;
+}
+
+.openplug-save {
+	position: sticky;
+	z-index: 20;
+	bottom: 16px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin-top: 16px;
+	padding: 12px 24px;
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	background: var(--op-paper);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+}
+
+/* The button comes when there is something to save */
+.js .openplug-save:not(.is-needed) {
+	display: none;
+}
+
+.openplug .openplug-save {
+	max-width: none;
+}
+
+.openplug-unsaved {
+	color: var(--op-warn);
+}
+
+/* What one writes in never ends under the bar */
+html:has(.openplug-save.is-needed) {
+	scroll-padding-bottom: 96px;
+}
+
+/* Cards to choose from */
+.openplug-choices {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+	gap: 12px;
+}
+
+.openplug .openplug-choice {
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px;
+	border: 1px solid var(--op-edge);
+	border-radius: var(--op-round);
+	background: var(--op-paper);
+	line-height: 1.4;
+	cursor: pointer;
+}
+
+.openplug-choice:hover {
+	border-color: var(--op-accent);
+}
+
+.openplug-choice:has(input:checked) {
+	border-color: var(--op-accent);
+	box-shadow: inset 0 0 0 1px var(--op-accent);
+}
+
+.openplug-choice:has(input:focus-visible) {
+	outline: 2px solid var(--op-accent);
+	outline-offset: 2px;
+}
+
+.openplug-choice input {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	margin: 0 !important;
+}
+
+.openplug-choice-name {
+	padding-right: 24px;
+	font-weight: 600;
+}
+
+.openplug-choice .description {
+	margin: 0 !important;
+}
+
+.openplug-choice-look {
+	display: block;
+	margin-bottom: 8px;
+	padding-right: 24px;
+}
+
+.openplug-choice-look svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.openplug-color {
+	display: inline-flex;
+	gap: 8px;
+}
+
+.openplug-color input[type="color"] {
+	box-sizing: border-box;
+	width: var(--op-tall);
+	height: var(--op-tall);
+	padding: 4px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: var(--op-paper);
+	cursor: pointer;
+}
+
+.openplug .openplug-color input[type="text"] {
+	width: 7.5em;
+}
+
+.openplug-image-look img {
+	display: block;
+	width: auto;
+	max-width: 240px;
+	height: auto;
+	max-height: 120px;
+	margin-bottom: 8px;
+	border-radius: 4px;
+}
+
+/* Pills: what to show, or which one. The same everywhere, links or buttons */
+.openplug-pill,
+.openplug-pills > li > a {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: var(--op-low);
+	padding: 0 12px;
+	border: 1px solid var(--op-edge);
+	border-radius: 999px;
+	background: var(--op-paper);
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.4;
+	text-decoration: none;
+	white-space: nowrap;
+	color: var(--op-ink);
+	cursor: pointer;
+}
+
+:is(.openplug-pill, .openplug-pills > li > a):hover {
+	border-color: var(--op-soft);
+	color: var(--op-ink);
+}
+
+:is(.openplug-pill, .openplug-pills > li > a):focus-visible {
+	outline: 2px solid var(--op-accent);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+:is(.openplug-pill, .openplug-pills > li > a):is([aria-pressed="true"], [aria-current]) {
+	border-color: var(--op-accent);
+	background: var(--op-chosen);
+	font-weight: 500;
+	color: var(--op-chosen-ink);
+}
+
+:is(.openplug-pill, .openplug-pills > li > a) > span:not(.dashicons, .screen-reader-text) {
+	font-variant-numeric: tabular-nums;
+	color: var(--op-soft);
+}
+
+:is(.openplug-pill, .openplug-pills > li > a)[aria-current] > span {
+	color: inherit;
+}
+
+.openplug-pill .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.openplug-pills,
+.openplug-languages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-width: 0;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.openplug .openplug-pills > li {
+	flex: none;
+	margin: 0;
+}
+
+.openplug-menu-list.is-from-left {
+	right: auto;
+	left: 0;
+}
+
+.openplug-pills .openplug-menu-list a {
+	white-space: nowrap;
+}
+
+/* Above a list: what to show on one side, how to find it on the other */
+.openplug-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	margin: 0 0 16px;
+}
+
+.openplug .openplug-filters > *,
+.openplug .openplug-filters .openplug-pills {
+	margin: 0;
+}
+
+.openplug-filters > .openplug-pills {
+	flex: 1 1 320px;
+}
+
+.openplug .openplug-search {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: 8px;
+	max-width: 100%;
+	margin: 0;
+}
+
+.openplug .openplug-search [type="search"] {
+	width: 220px;
+}
+
+.openplug .openplug-search select {
+	max-width: 200px;
+}
+
+/* A title, and what one can do beside it */
+.openplug-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin: 32px 0 16px;
+}
+
+.openplug .openplug-bar > :is(h2, p, form) {
+	margin: 0;
+}
+
+.openplug-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.openplug .openplug-buttons > :is(p, form) {
+	margin: 0;
+}
+
+@media (max-width: 782px) {
+	/* One line that slides, not ten */
+	.openplug-pills,
+	.openplug .openplug-filters .openplug-pills {
+		flex-wrap: nowrap;
+		margin-inline: -10px !important; /* The margins of WordPress. */
+		padding: 4px 10px; /* The margins of WordPress. */
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.openplug-filters > .openplug-pills {
+		flex-basis: 100%;
+	}
+
+	.openplug .openplug-search {
+		flex: 1 1 100%;
+	}
+
+	.openplug .openplug-search :is(select, [type="search"]) {
+		flex: 1 1 140px;
+		width: auto;
+		max-width: none;
+	}
+}
+
+.openplug .openplug-language {
+	margin: 8px 0 0;
+}
+
+.openplug-language label {
+	display: block;
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug-language[hidden],
+.is-translated > :is(input, textarea) {
+	display: none;
+}
+
+.openplug-tag {
+	display: inline-block;
+	padding: 0 8px;
+	border-radius: 4px;
+	background: var(--op-off-tint);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 20px;
+	white-space: nowrap;
+	color: var(--op-soft);
+}
+
+.openplug-copy {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.openplug-copy code {
+	padding: 8px 8px;
+	border-radius: 4px;
+	overflow-wrap: anywhere;
+}
+
+/* Charts */
+.openplug-chart figcaption {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 16px 24px 0;
+	font-size: 14px;
+}
+
+.openplug-records li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px 24px;
+	margin: 0;
+	padding: 16px 0;
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug-records.openplug-body li:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.openplug-records.openplug-body li:last-child {
+	padding-bottom: 0;
+}
+
+.openplug .openplug-panel.openplug-steps {
+	padding: 16px 24px;
+	border-bottom: 1px solid var(--op-line);
+}
+
+.openplug-visitor-progress .button {
+	margin-inline-end: 8px;
+}
+
+.openplug-records :is(del, ins) {
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.openplug-records del {
+	text-decoration: line-through;
+}
+
+.openplug-records progress {
+	width: 240px;
+	max-width: 100%;
+}
+
+.openplug-records p {
+	max-width: 75ch;
+	margin: 4px 0 0;
+}
+
+.openplug-legend {
+	display: flex;
+	gap: 16px;
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug-legend span::before {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-right: 6px;
+	border-radius: 2px;
+	background: var(--op-accent);
+	content: "";
+}
+
+.openplug-columns-chart {
+	display: flex;
+	align-items: stretch;
+	gap: 2px;
+	height: 96px;
+	margin: 16px 24px 0;
+	border-bottom: 1px solid var(--op-line);
+}
+
+.openplug-columns-chart span {
+	display: flex;
+	flex: 1;
+	flex-direction: column-reverse;
+	gap: 2px;
+}
+
+.openplug-columns-chart i {
+	flex: none;
+	border-radius: 2px 2px 0 0;
+	background: var(--op-accent);
+}
+
+/* Stripes: told apart also in gray, and next to an accent that is red */
+.openplug-legend .is-1::before,
+.openplug-columns-chart .is-1 {
+	background: repeating-linear-gradient(45deg, #8a2424 0 3px, #fff 3px 5px);
+	box-shadow: inset 0 0 0 1px #8a2424;
+}
+
+.openplug-axis {
+	display: flex;
+	justify-content: space-between;
+	padding: 8px 24px 16px;
+	font-size: 12px;
+	color: var(--op-soft);
+}
+
+.openplug progress {
+	width: 100%;
+	height: 10px;
+	accent-color: var(--op-accent);
+}
+
+/* Lists */
+.openplug .openplug-list-title {
+	margin: 32px 0 16px;
+	padding: 0;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.openplug .wp-list-table {
+	border: 1px solid var(--op-line);
+	border-radius: var(--op-round);
+	border-spacing: 0;
+	box-shadow: none;
+	overflow: hidden;
+}
+
+.openplug .wp-list-table tfoot {
+	display: none;
+}
+
+.openplug .wp-list-table > tbody > tr {
+	background: var(--op-paper);
+}
+
+.openplug .wp-list-table > tbody > tr:hover {
+	background: var(--op-ground);
+}
+
+.openplug .wp-list-table > tbody > tr:not(:first-child) > * {
+	border-top: 1px solid var(--op-line);
+}
+
+.openplug .wp-list-table :is(td, th) {
+	font-size: 14px;
+}
+
+.openplug .wp-list-table > tbody :is(td, th) {
+	padding: 12px 16px;
+	vertical-align: top;
+}
+
+.openplug .wp-list-table + .description {
+	margin: 8px 0 24px;
+	overflow-wrap: anywhere;
+}
+
+.openplug form + .openplug-panel {
+	clear: both;
+	margin-top: 16px;
+}
+
+.openplug .openplug-empty.openplug-panel {
+	padding: 32px 24px;
+	text-align: center;
+}
+
+.openplug-empty strong {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 16px;
+}
+
+.openplug-empty p {
+	max-width: 60ch;
+	margin: 0 auto;
+	color: var(--op-soft);
+}
+
+/* Over the page */
+.openplug-toasts {
+	position: fixed;
+	z-index: 100000;
+	right: 24px;
+	bottom: 24px;
+}
+
+.openplug-toast {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 12px 18px;
+	border-radius: var(--op-round);
+	background: #1e1e1e;
+	box-shadow: 0 6px 24px rgb(0 0 0 / 24%);
+	font-size: 14px;
+	color: #fff;
+	animation: openplug-in 0.18s ease-out;
+}
+
+.openplug-toast button {
+	min-height: 28px;
+	padding: 0 4px;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	color: inherit;
+	cursor: pointer;
+}
+
+@keyframes openplug-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+.openplug-dialog {
+	box-sizing: border-box;
+	width: min(480px, calc(100vw - 32px));
+	padding: 24px;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: 0 16px 64px rgb(0 0 0 / 30%);
+	color: var(--op-ink);
+}
+
+.openplug-dialog::backdrop {
+	background: rgb(0 0 0 / 45%);
+}
+
+.openplug-dialog p {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.openplug-dialog label {
+	display: grid;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.openplug-dialog-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 24px;
+}
+
+@media (max-width: 1100px) {
+	.openplug-layout.has-preview,
+	.openplug-layout.has-index.has-preview {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.has-preview .openplug-preview {
+		position: static;
+		order: -1;
+	}
+}
+
+@media (max-width: 960px) {
+	.openplug-layout.has-index {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+	}
+
+	.openplug-index {
+		position: static;
+	}
+
+	.openplug-index ul {
+		display: flex;
+		gap: 4px;
+		overflow-x: auto;
+	}
+
+	.openplug-index li {
+		flex: none;
+	}
+}
+
+@media (max-width: 782px) {
+	.openplug-top {
+		margin: 0 -12px 16px -12px;
+		padding: 16px 16px 0;
+	}
+
+	.openplug-head,
+	.openplug-status .openplug-head,
+	.openplug-body,
+	.openplug-step,
+	.openplug-steps,
+	.openplug-facts,
+	.openplug .openplug-todo li {
+		padding-right: 16px;
+		padding-left: 16px;
+	}
+
+	.openplug-status .openplug-head {
+		align-items: flex-start;
+	}
+
+	.openplug-status .openplug-head > div:not(.openplug-action) {
+		flex: 1 1 0;
+	}
+
+	.openplug .openplug-todo li {
+		grid-template-columns: 1fr;
+	}
+
+	.openplug-todo .button {
+		margin-top: 8px;
+	}
+
+	.openplug-todo-do {
+		align-items: stretch;
+	}
+
+	.openplug .openplug-tools-list {
+		grid-template-columns: 1fr;
+	}
+
+	.openplug .openplug-tools > summary {
+		white-space: nowrap;
+	}
+
+	.openplug-steps li:not([aria-current]) {
+		font-size: 0;
+	}
+
+	.openplug-steps li span {
+		font-size: 13px;
+	}
+
+	.openplug-panel .form-table :is(th, td) {
+		display: block;
+		width: auto;
+		padding: 0 16px 16px;
+	}
+
+	.openplug-panel .form-table th {
+		padding: 16px 16px 8px;
+	}
+
+	.openplug .form-table fieldset label:not(.openplug-choice) {
+		display: block;
+		margin-bottom: 12px !important;
+		box-sizing: border-box;
+		max-width: 100%;
+	}
+
+	.openplug .form-table fieldset label:not(.openplug-choice):has(> :is([type="checkbox"], [type="radio"])) {
+		padding-inline-start: 33px;
+	}
+
+	.openplug .form-table fieldset label:not(.openplug-choice) > :is([type="checkbox"], [type="radio"]) {
+		margin-inline: -33px 8px;
+	}
+
+	.openplug .form-table fieldset label + br {
+		display: none;
+	}
+
+	.openplug .form-table fieldset label .description {
+		margin-inline-start: 0;
+	}
+
+	.openplug-facts dd {
+		font-size: 14px;
+	}
+
+	.openplug .button {
+		text-align: center;
+	}
+
+	.openplug-action,
+	.openplug-action .button,
+	.openplug-todo .button {
+		width: 100%;
+	}
+
+	.openplug .openplug-setup .openplug-step-buttons .button-hero {
+		flex: 1;
+	}
+
+	.openplug-step-buttons .button-link {
+		width: 100%;
+		margin: 8px 0 0;
+		text-align: center;
+	}
+
+	.openplug-save {
+		bottom: 8px;
+	}
+
+	.openplug-toasts {
+		right: 12px;
+		bottom: 12px;
+		left: 12px;
+	}
+
+	/* Each row a card, with what matters in sight */
+	.openplug .wp-list-table > tbody > tr:not(.no-items) {
+		position: relative;
+		display: block;
+		padding: 12px 16px 12px 52px;
+	}
+
+	.openplug .wp-list-table > tbody > tr > :is(td, th) {
+		display: block !important;
+		width: auto !important;
+		padding: 2px 0 !important;
+		border: 0 !important;
+	}
+
+	.openplug .wp-list-table > tbody > tr > .check-column {
+		position: absolute;
+		top: 12px;
+		left: 12px;
+	}
+
+	.openplug .wp-list-table > tbody > tr > td::before {
+		position: static !important;
+		display: inline !important;
+		width: auto !important;
+		margin-right: 8px;
+		font-size: 13px;
+		color: var(--op-soft);
+	}
+
+	.openplug .wp-list-table > tbody > tr > td.column-primary::before {
+		content: none !important;
+	}
+
+	.openplug .wp-list-table .toggle-row {
+		display: none;
+	}
+
+	.openplug .wp-list-table .row-actions {
+		position: static;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.openplug *,
+	.openplug-toast {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+[dir="rtl"] .openplug-switch input:checked + .openplug-knob::after {
+	transform: translateX(-16px);
+}
+
+@media (forced-colors: active) {
+	.openplug-knob,
+	.openplug-knob::after,
+	.openplug-mood::before,
+	.openplug-legend span::before,
+	.openplug-columns-chart i {
+		forced-color-adjust: none;
+	}
+
+	.js .openplug-knob {
+		border-color: ButtonText;
+		background: Canvas;
+	}
+
+	.openplug-knob::after {
+		background: ButtonText;
+	}
+
+	.openplug .nav-tab-active::after {
+		background: Highlight;
+	}
+
+	.openplug-switch input:checked + .openplug-knob {
+		border-color: Highlight;
+		background: Highlight;
+	}
+
+	.openplug-switch input:checked + .openplug-knob::after {
+		background: HighlightText;
+	}
+
+	.openplug-legend span::before,
+	.openplug-columns-chart i {
+		background: CanvasText;
+	}
+
+	.openplug-legend .is-1::before,
+	.openplug-columns-chart .is-1 {
+		background: repeating-linear-gradient(45deg, CanvasText 0 3px, Canvas 3px 5px);
+		box-shadow: inset 0 0 0 1px CanvasText;
+	}
+}
+
+/* Ideas from the AI connected to WordPress */
+.openplug-ai.button-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 13px;
+	text-decoration: none;
+}
+
+.openplug-ai .dashicons,
+.openplug-ai-bar .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.openplug .button:has(> .dashicons:first-child):not([hidden]) {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.openplug .button > .dashicons:first-child {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	font-size: 16px;
+	line-height: 16px;
+	vertical-align: middle;
+}
+
+.openplug .button > .dashicons:first-child::before {
+	display: block;
+	line-height: 16px;
+}
+
+.openplug-ai:disabled {
+	opacity: 0.5;
+}
+
+.openplug [aria-busy="true"] {
+	background: linear-gradient(90deg, var(--op-ground) 25%, var(--op-paper) 50%, var(--op-ground) 75%) 0 0 / 200% 100%;
+	animation: openplug-busy 1.2s linear infinite;
+}
+
+@keyframes openplug-busy {
+	from { background-position: 200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.openplug [aria-busy="true"] { animation: none; }
+}
+
+.openplug-ai-note {
+	display: block;
+	margin-top: 4px;
+	font-size: 13px;
+	color: var(--op-warn);
+}
+
+.openplug-ai-note.is-wrong {
+	color: var(--op-bad);
+}
+
+.openplug-ai-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 16px;
+	color: var(--op-soft);
+}
+
+.openplug-ai-said {
+	font-weight: 500;
+}
+
+/* A list, with its search above it and its pages below it */
+.openplug .openplug-list {
+	display: flex;
+	flex-direction: column;
+	margin: 0 0 24px;
+}
+
+.openplug .wp-list-table thead :is(td, th) {
+	padding: 8px 16px;
+	border-bottom: 1px solid var(--op-line);
+	background: var(--op-paper);
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--op-soft);
+}
+
+.openplug .wp-list-table thead a {
+	padding: 0;
+	font-size: 13px;
+	font-weight: 500;
+	color: inherit;
+}
+
+.openplug .wp-list-table thead a:is(:hover, :focus-visible),
+.openplug .wp-list-table thead .sorted a {
+	color: var(--op-ink);
+}
+
+.openplug .wp-list-table .check-column {
+	width: 40px;
+	padding-right: 0;
+	padding-left: 16px;
+}
+
+.openplug .wp-list-table .check-column input {
+	margin: 2px 0 0;
+}
+
+.openplug .wp-list-table .row-actions {
+	padding: 4px 0 0;
+	font-size: 13px;
+}
+
+.openplug .tablenav {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	height: auto;
+	margin: 16px 0 0;
+	padding: 0;
+}
+
+.openplug .tablenav-pages {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	float: none;
+	gap: 8px;
+	margin: 0;
+	font-size: 13px;
+	color: var(--op-soft);
+}
+
+.openplug .tablenav-pages .pagination-links {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.openplug :is(.tablenav-pages, .openplug-replace-pages) :is(.button, .page-numbers) {
+	box-sizing: border-box;
+	display: inline-grid;
+	place-items: center;
+	min-width: var(--op-low);
+	min-height: var(--op-low);
+	padding: 0 8px;
+	border-radius: 4px;
+	font-size: 13px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.openplug .page-numbers.current {
+	background: var(--op-chosen);
+	font-weight: 500;
+	color: var(--op-chosen-ink);
+}
+
+.openplug .tablenav-pages input.current-page {
+	min-height: var(--op-low);
+	padding: 0 4px;
+}
+
+/* What to do with the rows chosen comes when one is chosen */
+.openplug-list:not(:has(tbody .check-column input:checked)) > .openplug-chosen-rows {
+	display: none;
+}
+
+.openplug-chosen-rows .bulkactions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 0;
+}
+
+/* What can be done with a row is always in sight */
+.openplug .wp-list-table .row-actions {
+	position: static;
+}
+
+.openplug > .wp-header-end + :is(.openplug-bar, .openplug-list-title) {
+	margin-top: 0;
+}
+
+/* Inside a panel the space is the one of the panel */
+.openplug-body > form > p:first-of-type {
+	margin-top: 0;
+}
+
+.openplug-body > form:last-child > p:last-child {
+	margin-bottom: 0;
+}
+
+.openplug-body p > :is(input, select) + .button {
+	margin-inline-start: 4px;
+	vertical-align: middle;
+}
+
+.openplug .openplug-body .form-table :is(th, td) {
+	padding-inline: 0;
+}
+
+.openplug .openplug-body .form-table tr:first-child {
+	border-top: 0;
+}
+
+.openplug .openplug-body .form-table tr:first-child > :is(th, td) {
+	padding-top: 0;
+}
+
+.openplug .form-table fieldset label:has(> .description):not(.openplug-choice) {
+	display: block;
+}
+
+.openplug .openplug-body p.submit {
+	margin: 24px 0 0;
+	padding: 0;
+}
+
+.openplug .small-text {
+	width: 88px;
+}
+
+.openplug-empty p + p {
+	margin-top: 16px;
+}
+
+/* The first line of a list inside a panel has no line above it: the panel has it */
+.openplug .openplug-body > .openplug-records:first-child {
+	margin-top: -16px;
+}
+
+.openplug .openplug-body > .openplug-records:last-child {
+	margin-bottom: -16px;
+}
+
+.openplug .openplug-body > .openplug-records:first-child > li:first-child {
+	border-top: 0;
+}
+
+@media (max-width: 782px) {
+	.openplug {
+		--op-tall: 40px;
+		--op-low: 32px;
+	}
+
+	.openplug .wp-list-table > tbody > tr:not(.no-items, :has(> .check-column)) {
+		padding-left: 16px;
+	}
+
+	.openplug-records li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.openplug-pills .openplug-menu {
+		display: contents;
+	}
+}
