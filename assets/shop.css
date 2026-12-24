@@ -1,0 +1,43 @@
+/* The shop, step by step: one column for each language, one block for each step on a phone. */
+.openplug-shop {
+	width: 100%;
+	border-collapse: collapse;
+}
+.openplug-shop th,
+.openplug-shop td {
+	padding: 8px 12px;
+	border-bottom: 1px solid #e2e4e7;
+	text-align: start;
+	vertical-align: top;
+}
+.openplug-shop tbody th {
+	font-weight: 400;
+}
+.openplug-shop-done {
+	color: #50575e;
+}
+@media (max-width: 782px) {
+	.openplug-shop thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.openplug-shop tr,
+	.openplug-shop tbody th,
+	.openplug-shop td {
+		display: block;
+	}
+	.openplug-shop tbody th {
+		padding-bottom: 0;
+		border: 0;
+		font-weight: 600;
+	}
+	.openplug-shop td {
+		padding-block: 8px;
+	}
+	.openplug-shop td::before {
+		content: attr(data-language) ": ";
+	}
+}
