@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       OPTranslations
  * Description:       Puts your site in other languages: the original on one side, your translation on the other.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            OpenPlugWP
@@ -18,7 +18,7 @@ namespace OpenPlug\Translations;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 
 require_once __DIR__ . '/includes/suite.php';
 require_once __DIR__ . '/includes/actions.php';

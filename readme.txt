@@ -4,7 +4,7 @@ Tags: translation, multilingual, languages, hreflang, language switcher
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,16 +79,6 @@ Translated pages are real pages of WordPress. The original is never changed by a
 
 == Frequently Asked Questions ==
 
-= Does it contact other servers? =
-
-WordPress.org, only if you ask for the language files of WordPress: dates and words such as "Search". It receives the language, the version of your WordPress and the address of the site, as when you change the language in Settings, General.
-
-DeepL (api.deepl.com or api-free.deepl.com), Google (translation.googleapis.com) or Microsoft (api.cognitive.microsofttranslator.com, or the address of your region under api.cognitive.microsoft.com), only if you enter a key of theirs. They receive the texts you ask to translate and the two languages, when you press the button and say yes, or when an original changes if you turned that on. DeepL also receives the title and a piece of the page, your tone and your glossary. Not the address of the site in the request, though any server sees the address it is contacted from. We also ask whether the key is good and, with DeepL, how many characters are left. Their terms: [DeepL](https://www.deepl.com/pro-license), [Google Cloud](https://cloud.google.com/terms), [Microsoft](https://azure.microsoft.com/support/legal/). Their privacy: [DeepL](https://www.deepl.com/privacy), [Google](https://policies.google.com/privacy), [Microsoft](https://privacy.microsoft.com/privacystatement).
-
-The provider of the AI connected to WordPress, only if you choose it as the service: it receives the texts, a piece of the page, what you wrote about the site, the tone and the glossary. Its terms are those you accepted when you connected it.
-
-The domain of a language, when you press "Check the domain".
-
 = Does the automatic translation cost something? =
 
 Not to us: the plugin is free, and so is this part. The services ask for money over a certain number of characters, and you pay them. Before starting you see words and characters, and about how much it costs when we know the price. The exact price is the one in your account with them.
@@ -109,7 +99,23 @@ Yes: /contact/ and /en/contact/ can both exist. If you turn the plugin off, Word
 
 In Translations, Texts of the site, Theme and plugins: look for "Read more", write yours, press Save. Or open the site from there and press the word where you see it.
 
+== External services ==
+
+None, until you choose one of these.
+
+WordPress.org, only if you ask for the language files of WordPress: dates and words such as "Search". It receives the language, the version of your WordPress and the address of the site, as when you change the language in Settings, General.
+
+DeepL (api.deepl.com or api-free.deepl.com), Google (translation.googleapis.com) or Microsoft (api.cognitive.microsofttranslator.com, or the address of your region under api.cognitive.microsoft.com), only if you enter a key of theirs. They receive the texts you ask to translate and the two languages, when you press the button and say yes, or when an original changes if you turned that on. DeepL also receives the title and a piece of the page, your tone and your glossary. Not the address of the site in the request, though any server sees the address it is contacted from. We also ask whether the key is good and, with DeepL, how many characters are left. Their terms: [DeepL](https://www.deepl.com/pro-license), [Google Cloud](https://cloud.google.com/terms), [Microsoft](https://azure.microsoft.com/support/legal/). Their privacy: [DeepL](https://www.deepl.com/privacy), [Google](https://policies.google.com/privacy), [Microsoft](https://privacy.microsoft.com/privacystatement).
+
+The provider of the AI connected to WordPress, only if you choose it as the service: it receives the texts, a piece of the page, what you wrote about the site, the tone and the glossary. Its terms are those you accepted when you connected it.
+
+The domain of a language, when you press "Check the domain".
+
 == Changelog ==
+
+= 1.0.1 =
+* Ready for the WordPress.org directory: the actions for AI tools are offered only where WordPress knows them.
+* Its description lists the other services it can contact, what they receive and when.
 
 = 1.0.0 =
 * First public version.

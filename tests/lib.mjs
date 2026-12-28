@@ -16,7 +16,9 @@ export const check = (name, ok, detail = '') => {
 };
 export const finish = (slug) => {
   const log = `${path}/wp-content/debug.log`;
-  const problems = existsSync(log) ? readFileSync(log, 'utf8').split('\n').filter((l) => /openplug(?!-place|_test_)/i.test(l)) : [];
+  // Two requests that write the plans of the site at the same moment: WordPress says it by itself, for any plugin.
+  const race = /Cron (?:un|re)schedule event error .*could_not_set/;
+  const problems = existsSync(log) ? readFileSync(log, 'utf8').split('\n').filter((l) => /openplug(?!-place|_test_)/i.test(l) && !race.test(l)) : [];
   check('no PHP notices', problems.length === 0, problems.slice(0, 5).join('\n'));
   console.log(`${slug}: ${passed} ok, ${failed.length} failed`);
   process.exit(failed.length ? 1 : 0);

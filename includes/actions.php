@@ -394,7 +394,7 @@ final class Actions {
 	 * Adds each plugin as a category of the abilities of WordPress.
 	 */
 	public static function add_categories() {
-		if ( ! self::is_keeper() ) {
+		if ( ! self::is_keeper() || ! function_exists( 'wp_register_ability_category' ) ) {
 			return;
 		}
 		foreach ( (array) apply_filters( 'openplug_actions', array() ) as $slug => $plugin ) {
@@ -412,7 +412,7 @@ final class Actions {
 	 * Adds every action to the abilities of WordPress, where the tools that know that standard find them.
 	 */
 	public static function add_abilities() {
-		if ( ! self::is_keeper() ) {
+		if ( ! self::is_keeper() || ! function_exists( 'wp_register_ability' ) ) {
 			return;
 		}
 		foreach ( wp_list_filter( self::all(), array( 'inner' => false ) ) as $name => $action ) {
