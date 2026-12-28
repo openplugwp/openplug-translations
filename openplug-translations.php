@@ -2,14 +2,14 @@
 /**
  * Plugin Name:       OPTranslations
  * Description:       Puts your site in other languages: the original on one side, your translation on the other.
- * Version:           1.0.1
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            OpenPlugWP
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       openplug-translations
- * Update URI:        false
+ * Update URI:        https://openplugwp.com/plugins/openplug-translations/
  *
  * @package OpenPlug\Translations
  */
@@ -18,7 +18,7 @@ namespace OpenPlug\Translations;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 
 require_once __DIR__ . '/includes/suite.php';
 require_once __DIR__ . '/includes/actions.php';

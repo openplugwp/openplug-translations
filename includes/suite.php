@@ -22,7 +22,7 @@ final class Suite {
 	/**
 	 * Number of this copy: raise it at every change. The highest one on the site does the work.
 	 */
-	const NUMBER = 5;
+	const NUMBER = 6;
 
 	/**
 	 * Slug of the menu and of Home.
@@ -834,3 +834,8 @@ final class Suite {
 }
 
 Suite::join();
+
+// The copies from WordPress.org don't have it: their updates come from there.
+if ( is_file( __DIR__ . '/versions.php' ) ) {
+	require_once __DIR__ . '/versions.php';
+}

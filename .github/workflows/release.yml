@@ -1,0 +1,13 @@
+# When the version in the main file is new, GitHub packs the plugin, signs it and publishes the release.
+# How it works is written in https://github.com/openplugwp/.github/blob/main/.github/workflows/release.yml
+name: Release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  release:
+    uses: openplugwp/.github/.github/workflows/release.yml@main
+    secrets:
+      SIGNING_KEY: ${{ secrets.SIGNING_KEY }}

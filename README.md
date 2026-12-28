@@ -67,6 +67,7 @@ If an AI does it for you, ask it to begin with the action `guide`: it explains h
 - If you turn the plugin off while translated pages are online, it asks whether to leave them or to make them drafts. Drafts go back online with one button.
 - Deleting the plugin removes its tables, taxonomies, role and options. The texts of the pages of options stay where ACF keeps them. **Translated pages are your work, so they stay, as drafts**, or go to the Trash if you chose so in the settings.
 - If the folder is removed by FTP, no code of ours runs: translated pages stay online among the others.
+- The copy from openplugwp.com asks our site for the list of the new versions, when WordPress looks for its own. The list is the same for everybody: the question does not say which site asks, nor which plugins it has. `add_filter( 'openplug_updates', '__return_false' );` turns it off.
 
 ## What it leaves out
 
